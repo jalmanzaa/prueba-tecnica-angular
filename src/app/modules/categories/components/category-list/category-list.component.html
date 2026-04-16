@@ -1,0 +1,43 @@
+<div class="min-h-screen bg-gray-100 py-8">
+  <div class="max-w-6xl mx-auto px-4">
+    
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-4xl font-bold text-gray-800">Gestión de Categorías</h1>
+      <button
+        (click)="goToCreate()"
+        class="px-6 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition font-semibold"
+      >
+        + Nueva Categoría
+      </button>
+    </div>
+
+    <!-- Barra de búsqueda -->
+    <div class="mb-6">
+      <app-search-bar (searchTermChange)="onSearch($event)"></app-search-bar>
+    </div>
+
+    <!-- Botón de reintentar si hay error -->
+    <div *ngIf="hasError" class="mb-4">
+      <button
+        (click)="retryLoadCategories()"
+        class="px-4 py-2 bg-yellow-500 text-white rounded-lg hover:bg-yellow-600 transition"
+      >
+        Reintentar
+      </button>
+    </div>
+
+    <!-- Tabla de categorías -->
+    <div class="bg-white rounded-lg shadow">
+      <app-category-table
+        [categories]="filteredCategories"
+        [isLoading]="isLoading"
+        [hasError]="hasError"
+        (edit)="onEdit($event)"
+        (toggleStatus)="onToggleStatus($event)"
+        (delete)="onDelete($event)"
+      ></app-category-table>
+    </div>
+
+  </div>
+</div>

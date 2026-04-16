@@ -1,0 +1,15 @@
+<div class="flex gap-2 mb-4">
+  <input
+    [formControl]="searchControl"
+    type="text"
+    placeholder="Buscar por nombre o código..."
+    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+  <button
+    *ngIf="searchControl.value"
+    (click)="clearSearch()"
+    class="px-4 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition"
+  >
+    Limpiar
+  </button>
+</div>
